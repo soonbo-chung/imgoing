@@ -1,5 +1,39 @@
-<html>
-  <bod>
-    Hello world!!Hello world!!Hello world!!Hello world!!Hello world!!Hello world!!Hello world!!
-  </bod>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메모장</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="sidebar-head">
+      <h1>메모장</h1>
+      <button id="new-note" type="button" title="새 메모 (Ctrl+Alt+N)">+ 새 메모</button>
+    </header>
+    <input id="search" type="search" placeholder="메모 검색" aria-label="메모 검색">
+    <ul id="note-list" aria-label="메모 목록"></ul>
+  </aside>
+
+  <main class="editor">
+    <div id="empty" class="empty">
+      <p>메모가 없습니다.</p>
+      <button id="empty-new" type="button">첫 메모 만들기</button>
+    </div>
+    <div id="edit" class="edit" hidden>
+      <input id="title" type="text" placeholder="제목" aria-label="제목">
+      <textarea id="body" placeholder="내용을 입력하세요" aria-label="내용"></textarea>
+      <footer class="edit-foot">
+        <span id="status" aria-live="polite"></span>
+        <span class="actions">
+          <button id="download" type="button">.txt 저장</button>
+          <button id="delete" type="button" class="danger">삭제</button>
+        </span>
+      </footer>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
 </html>
